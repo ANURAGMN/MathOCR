@@ -8,9 +8,10 @@ import java.io.File
 import java.io.FileOutputStream
 
 class ScanRepository(private val context: Context, private val dao: ScanDao) {
-
+    // Get all scan entries from the database
     fun getAllScans() = dao.getAllScans()
 
+    // Save a scan from the given source path with result text and tag
     suspend fun saveScanFromPath(
         sourcePath: String,
         resultText: String,
@@ -23,7 +24,7 @@ class ScanRepository(private val context: Context, private val dao: ScanDao) {
         val destFile = File(imagesDir, destName)
 
         try {
-            // Load and compress to avoid saving full-size original (reduce app storage)
+            // Compress and save the image as JPEG
             val bitmap = BitmapFactory.decodeFile(sourcePath)
             FileOutputStream(destFile).use { out ->
                 bitmap?.compress(android.graphics.Bitmap.CompressFormat.JPEG, 80, out)
@@ -46,7 +47,6 @@ class ScanRepository(private val context: Context, private val dao: ScanDao) {
     }
 
     suspend fun deleteScan(entry: ScanEntry) = withContext(Dispatchers.IO) {
-        // delete image file, then DB row
         try {
             val f = File(entry.imagePath)
             if (f.exists()) f.delete()

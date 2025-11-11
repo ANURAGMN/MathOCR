@@ -12,9 +12,13 @@ import androidx.lifecycle.viewModelScope
 import com.example.eduappocr.data.AdsRepository
 import com.example.eduappocr.data.AppDatabase
 import com.example.eduappocr.data.ScanRepository
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.core.content.edit
 
 class TextOCRViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -62,7 +66,7 @@ class TextOCRViewModel(application: Application) : AndroidViewModel(application)
         try {
             val prefs = getApplication<Application>().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             val count = prefs.getInt(KEY_TEXT_UPLOADS, 0)
-            prefs.edit().putInt(KEY_TEXT_UPLOADS, count + 1).apply()
+            prefs.edit { putInt(KEY_TEXT_UPLOADS, count + 1) }
         } catch (_: Exception) { /* ignore */ }
     }
 

@@ -8,9 +8,9 @@ import androidx.room.PrimaryKey
 data class AdsAnalytics(
     @PrimaryKey(autoGenerate = true) var id: Int,
 
-    var totalWatchTimeMillis: Long,
-    var totalAdsCount: Int,
-    var freeOcrRemaining: Int
+    var totalWatchTimeMillis: Long,// total time spent watching ads in milliseconds
+    var totalAdsCount: Int,// total number of ads watched
+    var freeOcrRemaining: Int// number of free OCR usages remaining
 ) {
     @Ignore
     constructor() : this(0, 0L, 0, 0)

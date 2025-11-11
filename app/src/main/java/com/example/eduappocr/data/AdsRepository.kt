@@ -3,41 +3,32 @@ package com.example.eduappocr.data
 class AdsRepository(private val dao: AdsAnalyticsDao) {
 
     companion object {
-        private const val HOUR_MS = 3600_000L
-        private const val FREE_OCR_PER_HOUR = 2
+        private const val HOUR_MS = 3600_000L // 1 hour in milliseconds
+        private const val FREE_OCR_PER_HOUR = 2 // 2 free OCRs per hour of ad watch time
     }
 
-    // Flow emitting current analytics once (can be improved later with Room Flow)
-    fun getCurrentAnalytics() = dao.getAnalyticsOnce() ?: AdsAnalytics()
+    fun getCurrentAnalytics(): AdsAnalytics =
+        dao.getAnalyticsOnce() ?: AdsAnalytics(0, 0L, 0, 0)
 
-    /**
-     * Records ad watch duration.
-     * For every full hour watched, awards 2 free OCR usages.
-     * Returns how many free OCRs awarded in this call.
-     */
-    suspend fun recordAdWatched(durationMillis: Long): Int {
+    fun recordAdWatched(durationMillis: Long): Int {
         val current = getCurrentAnalytics()
-
         val accumulatedWatchTime = current.totalWatchTimeMillis + durationMillis
-        val awardedFreeOcrs = (accumulatedWatchTime / HOUR_MS).toInt() * FREE_OCR_PER_HOUR
+
+        val hours = (accumulatedWatchTime / HOUR_MS).toInt()
+        val awardedFreeOcrs = hours * FREE_OCR_PER_HOUR
         val remainingWatchTime = accumulatedWatchTime % HOUR_MS
 
-        // Add awarded free OCR, update total ads count, update residual watch time
+        val newFree = if (awardedFreeOcrs > 0) current.freeOcrRemaining + awardedFreeOcrs else current.freeOcrRemaining
         val updated = current.copy(
             totalWatchTimeMillis = remainingWatchTime,
             totalAdsCount = current.totalAdsCount + 1,
-            freeOcrRemaining = current.freeOcrRemaining + awardedFreeOcrs
+            freeOcrRemaining = newFree
         )
         dao.insert(updated)
         return awardedFreeOcrs
     }
 
-    /**
-     * Consumes one free OCR usage if available.
-     * Returns true if free usage consumed (ad-free),
-     * false if no free usage left (ads required).
-     */
-    suspend fun consumeFreeOcrIfAvailable(): Boolean {
+    fun consumeFreeOcrIfAvailable(): Boolean {
         val current = getCurrentAnalytics()
         return if (current.freeOcrRemaining > 0) {
             dao.insert(current.copy(freeOcrRemaining = current.freeOcrRemaining - 1))

@@ -16,6 +16,7 @@ import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import kotlin.let
 
+// function to handle interstitial ads
 @Composable
 fun InterstitialAdHandler(
     context: Context,
@@ -25,6 +26,7 @@ fun InterstitialAdHandler(
 ) {
     var interstitialAd by remember { mutableStateOf<InterstitialAd?>(null) }
 
+    //launch effect to load the ad
     LaunchedEffect(Unit) {
         val adRequest = AdRequest.Builder().build()
         InterstitialAd.load(
@@ -43,6 +45,7 @@ fun InterstitialAdHandler(
         )
     }
 
+    //launch effect to show the ad when triggered
     LaunchedEffect(showAdTrigger, interstitialAd) {
         if (showAdTrigger && interstitialAd != null) {
             val activity = context as? Activity
