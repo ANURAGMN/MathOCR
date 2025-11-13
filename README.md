@@ -1,6 +1,6 @@
 # EduAppOCR
 
-A compact Android app (Kotlin/Java, Jetpack Compose, Room) for extracting text and math from images using on-device ML Kit with Cloudflare AI fallback. 
+A compact Android app (Kotlin, Jetpack Compose, Room) for extracting text and math from images using on-device ML Kit with Cloudflare AI fallback. 
 Integrated features: database tables for ads analytics, scans and app usage; screens for Math OCR, Text OCR and History; ad-driven free OCR gating and history management.
 
 ## Key Features
