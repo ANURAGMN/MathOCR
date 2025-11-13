@@ -28,8 +28,8 @@ Integrated features: database tables for ads analytics, scans and app usage; scr
 - `InterstitialAdHandler` — Compose integration to load/show interstitials and notify ViewModel.
 
 ## UI Screens
-- `MathOCRScreen` — camera/gallery, show image, extract math, show result, triggers ads flow.
-- `TextOCRScreen` — similar for text extraction with ML Kit decoder helpers.
+- `MathOCRScreen` — camera/gallery, show image, extract math, show result.
+- `TextOCRScreen` — similar for text extraction with ML Kit.
 - `HistoryScreen` — list saved scans, open `ScanViewerDialog` (view/delete).
 - `ScanViewerDialog` — image + metadata + selectable recognized text.
   
@@ -39,5 +39,5 @@ Integrated features: database tables for ads analytics, scans and app usage; scr
    - `CLOUDFLARE_AI_TOKEN`
    - `CLOUDFLARE_ACCOUNT_ID`
 3. Ensure Google Mobile Ads SDK configured (Ad unit in `InterstitialAdHandler`).
-4. Build & run: `./gradlew assembleDebug` or run from IDE.
+4. Build & run: run from IDE.
 5. Grant camera/storage permissions at runtime when prompted.
