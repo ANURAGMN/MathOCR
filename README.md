@@ -41,9 +41,3 @@ Integrated features: database tables for ads analytics, scans and app usage; scr
 3. Ensure Google Mobile Ads SDK configured (Ad unit in `InterstitialAdHandler`).
 4. Build & run: `./gradlew assembleDebug` or run from IDE.
 5. Grant camera/storage permissions at runtime when prompted.
-
-## Notes & Tips
-- Images saved under app files/\images; scans compressed for storage.
-- Room DB versioning uses `fallbackToDestructiveMigration(false)` — plan migrations if schema changes.
-- Privacy: OCR text and images are stored locally; Cloudflare AI calls send image base64 — secure tokens required.
-- If target SDK layout issues, prefer `LocalWindowInfo.containerSize` via `LocalDensity` over `Configuration.screenHeightDp`.
