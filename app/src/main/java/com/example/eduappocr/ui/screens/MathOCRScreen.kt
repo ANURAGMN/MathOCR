@@ -38,6 +38,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import android.widget.Toast
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.eduappocr.core.InterstitialAdHandler
@@ -199,10 +203,20 @@ fun MathOCRScreen(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        Text(
-            text = result ?: "Select an image to extract text",
-            style = MaterialTheme.typography.bodyMedium
-        )
+        SelectionContainer {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 180.dp)
+                    .verticalScroll(rememberScrollState())
+                    .padding(8.dp)
+            ) {
+                Text(
+                    text = result ?: "Select an image to extract text",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+        }
     }
 
     // Interstitial ad handler to show ads after processing

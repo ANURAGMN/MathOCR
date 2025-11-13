@@ -2,7 +2,6 @@ package com.example.eduappocr.ui.viewmodel
 
 import android.app.Application
 import android.content.Context
-import android.net.Uri
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.core.content.edit
@@ -17,6 +16,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
+import androidx.core.net.toUri
 
 class MathOCRViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -75,7 +75,7 @@ class MathOCRViewModel(application: Application) : AndroidViewModel(application)
         return try {
             val app = getApplication<Application>()
             val resolver = app.contentResolver
-            val uri = Uri.parse(uriString)
+            val uri = uriString.toUri()
             resolver.openInputStream(uri)?.use { input ->
                 val tempFile = File.createTempFile("ocr_", ".jpg", app.cacheDir)
                 FileOutputStream(tempFile).use { output ->
@@ -136,13 +136,6 @@ class MathOCRViewModel(application: Application) : AndroidViewModel(application)
         path?.let { processImageInternal(it) }
     }
 
-    /**
-     * Resets ad event state in case of cancellation.
-     */
-    fun resetAdEvent() {
-        _showAdEvent.value = false
-        pendingPath = null
-    }
 
     /**
      * Internal image processing logic.
@@ -159,7 +152,7 @@ class MathOCRViewModel(application: Application) : AndroidViewModel(application)
                         tempPath = withContext(Dispatchers.IO) { copyContentUriToTempFile(path) }
                         tempPath ?: path
                     }
-                    path.startsWith("file://") -> Uri.parse(path).path ?: path
+                    path.startsWith("file://") -> path.toUri().path ?: path
                     else -> path
                 }
 

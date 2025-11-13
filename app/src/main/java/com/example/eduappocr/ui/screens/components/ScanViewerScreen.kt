@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -50,15 +51,15 @@ fun ScanViewerDialog(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp)
-                .heightIn(max = screenHeight * 0.9f), // limit dialog height to 90% of screen
+                .heightIn(max = screenHeight * 0.9f),
             color = MaterialTheme.colorScheme.background
         ) {
-            val scrollState = rememberScrollState()
+            val dialogScroll = rememberScrollState()
 
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .verticalScroll(scrollState) // entire dialog content scrolls when too tall
+                    .verticalScroll(dialogScroll)
                     .padding(bottom = 8.dp)
             ) {
                 Row(
@@ -82,7 +83,7 @@ fun ScanViewerDialog(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(max = 450.dp) // max image area height
+                        .heightIn(max = 450.dp)
                         .background(Color.Black),
                     contentAlignment = Alignment.Center
                 ) {
@@ -98,7 +99,6 @@ fun ScanViewerDialog(
                     }
                 }
 
-                // Info / text area
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -119,7 +119,17 @@ fun ScanViewerDialog(
 
                     Spacer(modifier = Modifier.size(8.dp))
 
-                    Text(text = scan.resultText, style = MaterialTheme.typography.bodyMedium)
+                    SelectionContainer {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(max = 220.dp)
+                                .verticalScroll(rememberScrollState())
+                                .padding(4.dp)
+                        ) {
+                            Text(text = scan.resultText, style = MaterialTheme.typography.bodyMedium)
+                        }
+                    }
 
                     Spacer(modifier = Modifier.size(12.dp))
 

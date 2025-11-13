@@ -1,6 +1,5 @@
 package com.example.eduappocr.ui.screens
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -18,7 +17,7 @@ import com.example.eduappocr.ui.viewmodel.TextOCRViewModel
 import kotlinx.coroutines.launch
 import kotlin.collections.forEachIndexed
 
-@OptIn(ExperimentalFoundationApi::class)
+
 @Composable
 fun MainScreen(
     modifier: Modifier = Modifier,

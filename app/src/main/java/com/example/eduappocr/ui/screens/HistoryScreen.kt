@@ -101,7 +101,7 @@ private fun ScanListItem(scan: ScanEntry, onView: () -> Unit, onDelete: () -> Un
             val bitmap = remember(scan.imagePath) {
                 try {
                     BitmapFactory.decodeFile(scan.imagePath)
-                } catch (e: Exception) {
+                } catch (ex: Exception) {
                     null
                 }
             }
